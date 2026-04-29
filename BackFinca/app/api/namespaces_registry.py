@@ -1,0 +1,127 @@
+import logging
+
+def register_namespaces(api):
+    logger = logging.getLogger(__name__)
+
+    # Importaciones diferidas para evitar ciclos
+    from ..namespaces.users.auth_namespace import auth_ns
+    from ..namespaces.users.users_namespace import users_ns
+    from ..namespaces.animals.animals_namespace import animals_ns
+    from ..namespaces.animals.milk_production_namespace import milk_ns
+    from ..namespaces.finanzas.analytics_namespace import analytics_ns
+    from ..namespaces.analytics.dashboard import dashboard_ns
+    from ..namespaces.analytics.animals import animals_ns as analytics_animals_ns
+    from ..namespaces.analytics.alerts import alerts_analytics_ns
+    from ..namespaces.analytics.production import production_ns
+    from ..namespaces.analytics.health import health_analytics_ns
+    from ..namespaces.analytics.ai_insights import ai_ns
+    from ..namespaces.analytics.predictions import predictions_ns
+    from ..namespaces.analytics.live import live_ns
+    from ..namespaces.analytics.calendar import calendar_ns
+    from ..namespaces.core.security_namespace import security_ns
+    from ..namespaces.animals.species_namespace import species_ns
+    from ..namespaces.animals.breeds_namespace import breeds_ns
+    from ..namespaces.health.control_namespace import control_ns
+    from ..namespaces.farm.fields_namespace import fields_ns
+    from ..namespaces.health.diseases_namespace import diseases_ns
+    from ..namespaces.animals.genetic_improvements_namespace import genetic_improvements_ns
+    from ..namespaces.farm.food_types_namespace import food_types_ns
+    from ..namespaces.health.treatments_namespace import treatments_ns
+    from ..namespaces.health.vaccinations_namespace import vaccinations_ns
+    from ..namespaces.health.vaccines_namespace import vaccines_ns
+    from ..namespaces.health.medications_namespace import medications_ns
+    from ..namespaces.farm.route_administration_namespace import route_admin_ns
+    from ..namespaces.animals.animal_diseases_namespace import animal_diseases_ns
+    from ..namespaces.animals.animal_fields_namespace import animal_fields_ns
+    from ..namespaces.health.treatment_medications_namespace import treatment_medications_ns
+    from ..namespaces.health.treatment_vaccines_namespace import treatment_vaccines_ns
+    from ..namespaces.users.user_preferences_namespace import prefs_ns
+    from ..namespaces.core.navigation_namespace import nav_ns
+    from ..namespaces.animals.animal_images_namespace import animal_images_ns
+    from ..namespaces.core.activity_namespace import activity_ns
+    from ..namespaces.core.alerts_namespace import alerts_ns
+    from ..namespaces.farm.inventory_namespace import inventory_ns
+    from ..namespaces.animals.reproduction_namespace import reproduction_ns
+    from ..namespaces.finanzas.exports_namespace import exports_ns
+    from ..namespaces.animals.growth_namespace import growth_ns
+    from ..namespaces.core.public_namespace import public_ns
+    from ..namespaces.finanzas.multi_finca_namespace import multi_finca_ns
+    from ..namespaces.finanzas.regulatory_reports_namespace import regulatory_ns
+    from ..namespaces.users.push_notifications_namespace import push_ns
+    from ..namespaces.core.api_docs_namespace import docs_ns
+    from ..namespaces.farm.fincas_namespace import fincas_ns
+    from ..namespaces.users.membership_requests_namespace import membership_ns
+    from ..namespaces.core.location_namespace import location_ns
+    from ..namespaces.core.chat_namespace import chat_ns
+    from ..namespaces.core.stress_test_namespace import stress_ns
+    from ..namespaces.finanzas.financial_namespace import financial_ns
+
+    # Registro de namespaces
+    api.add_namespace(auth_ns)
+    api.add_namespace(users_ns)
+    api.add_namespace(animals_ns)
+    api.add_namespace(milk_ns)
+    api.add_namespace(analytics_ns)
+    api.add_namespace(dashboard_ns)
+    api.add_namespace(analytics_animals_ns)
+    api.add_namespace(alerts_analytics_ns)
+    api.add_namespace(production_ns)
+    api.add_namespace(health_analytics_ns)
+    api.add_namespace(ai_ns)
+    api.add_namespace(predictions_ns)
+    api.add_namespace(live_ns)
+    api.add_namespace(calendar_ns)
+    api.add_namespace(security_ns)
+    api.add_namespace(species_ns)
+    api.add_namespace(breeds_ns)
+    api.add_namespace(control_ns)
+    api.add_namespace(fields_ns)
+    api.add_namespace(diseases_ns)
+    api.add_namespace(genetic_improvements_ns)
+    api.add_namespace(food_types_ns)
+    api.add_namespace(treatments_ns)
+    api.add_namespace(vaccinations_ns)
+    api.add_namespace(vaccines_ns)
+    api.add_namespace(medications_ns)
+    api.add_namespace(route_admin_ns)
+    api.add_namespace(animal_diseases_ns)
+    api.add_namespace(animal_fields_ns)
+    api.add_namespace(treatment_medications_ns)
+    api.add_namespace(treatment_vaccines_ns)
+    api.add_namespace(prefs_ns)
+    api.add_namespace(nav_ns)
+    api.add_namespace(animal_images_ns)
+    api.add_namespace(activity_ns)
+    api.add_namespace(alerts_ns)
+    api.add_namespace(inventory_ns)
+    api.add_namespace(reproduction_ns)
+    api.add_namespace(exports_ns)
+    api.add_namespace(growth_ns)
+    api.add_namespace(public_ns)
+    api.add_namespace(multi_finca_ns)
+    api.add_namespace(regulatory_ns)
+    api.add_namespace(push_ns)
+    api.add_namespace(docs_ns)
+    api.add_namespace(fincas_ns)
+    api.add_namespace(membership_ns, path='/membership')
+    api.add_namespace(location_ns, path='/location')
+    api.add_namespace(chat_ns, path='/chat')
+    api.add_namespace(financial_ns, path='/financial')
+    
+    stress_ns.authorizations = {}
+    api.add_namespace(stress_ns, path='/stress')
+    
+    from ..utils.health_check import health_ns
+    api.add_namespace(health_ns, path='/health')
+
+    return {
+        'auth': auth_ns,
+        'users': users_ns,
+        'activity': activity_ns,
+        'exempt_list': [
+            diseases_ns, genetic_improvements_ns, food_types_ns, treatments_ns, vaccinations_ns,
+            vaccines_ns, medications_ns, route_admin_ns, animal_diseases_ns, animal_fields_ns,
+            treatment_medications_ns, treatment_vaccines_ns, prefs_ns, nav_ns, animal_images_ns,
+            fincas_ns
+        ]
+    }

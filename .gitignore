@@ -1,0 +1,11 @@
+# Villa Luz Root Gitignore
+.env
+node_modules/
+dist/
+build/
+*.log
+__pycache__/
+.pytest_cache/
+test-results/
+maintenance/
+backups/

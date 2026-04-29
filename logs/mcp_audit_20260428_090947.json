@@ -1,0 +1,27 @@
+{
+  "endTime": "2026-04-28T09:09:47.9431443-05:00",
+  "startTime": "2026-04-28T09:09:45.3833305-05:00",
+  "errors": [],
+  "endpoints": [
+    {
+      "Status": "✅ ONLINE",
+      "Name": "Dashboard Health",
+      "Url": "http://127.0.0.1:8091/health"
+    },
+    {
+      "Status": "✅ ONLINE",
+      "Name": "Gateway v3",
+      "Url": "http://127.0.0.1:7800/health"
+    },
+    {
+      "Status": "✅ ONLINE",
+      "Name": "GPU Bridge",
+      "Url": "http://127.0.0.1:7801/health"
+    },
+    {
+      "Status": "❌ OFFLINE",
+      "Name": "NPU Bridge",
+      "Url": "http://127.0.0.1:7802/health"
+    }
+  ]
+}

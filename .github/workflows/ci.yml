@@ -1,0 +1,99 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  # ─────────────────────────────────────────────────────────
+  # BACKEND
+  # ─────────────────────────────────────────────────────────
+  backend:
+    name: Backend — pytest
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: BackFinca
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: BackFinca/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Security Audit (pip-audit)
+        run: |
+          pip install pip-audit
+          pip-audit --ignore-vuln GHSA-w596-868m-gvwp
+        continue-on-error: true
+
+      - name: Static Security Analysis (Bandit)
+        run: |
+          pip install bandit
+          bandit -r app/ -ll
+
+      - name: Run tests
+        env:
+          FLASK_ENV: testing
+          SECRET_KEY: ci-test-secret-key
+          JWT_SECRET_KEY: ci-test-jwt-secret-key-minimum-64-chars-xxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+          SQLALCHEMY_DATABASE_URI: sqlite:///:memory:
+        run: |
+          pip install pytest-cov
+          # Exit code 5 = no tests collected — treat as CI failure
+          python -m pytest --co -q tests/ 2>/dev/null; \
+            COLLECT_CODE=$?; \
+            [ "$COLLECT_CODE" -eq 5 ] && { echo "ERROR: No tests found in tests/"; exit 1; } || true
+          python -m pytest tests/ -v --tb=short \
+            --cov=app --cov-report=term-missing --cov-report=xml \
+            --cov-fail-under=30
+
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage-report
+          path: BackFinca/coverage.xml
+          retention-days: 7
+
+  # ─────────────────────────────────────────────────────────
+  # FRONTEND
+  # ─────────────────────────────────────────────────────────
+  frontend:
+    name: Frontend — TypeScript + Build
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: VillaLuzFront
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: VillaLuzFront/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript check
+        run: npx tsc --noEmit
+
+      - name: Build production
+        env:
+          VITE_DISABLE_HTTPS: "true"
+        run: npm run build

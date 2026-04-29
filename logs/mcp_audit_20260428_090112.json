@@ -1,0 +1,30 @@
+{
+  "errors": [
+    "Dashboard Health CAÍDO",
+    "Gateway v3 CAÍDO"
+  ],
+  "endTime": "2026-04-28T09:01:12.4529886-05:00",
+  "startTime": "2026-04-28T09:01:03.9583998-05:00",
+  "endpoints": [
+    {
+      "Name": "Dashboard Health",
+      "Status": "❌ OFFLINE",
+      "Url": "http://127.0.0.1:8091/health"
+    },
+    {
+      "Name": "Gateway v3",
+      "Status": "❌ OFFLINE",
+      "Url": "http://127.0.0.1:7800/health"
+    },
+    {
+      "Name": "GPU Bridge",
+      "Status": "❌ OFFLINE",
+      "Url": "http://127.0.0.1:7801/health"
+    },
+    {
+      "Name": "NPU Bridge",
+      "Status": "❌ OFFLINE",
+      "Url": "http://127.0.0.1:7802/health"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-04-29T08:50:15.035617",
+  "config_path": "C:\\Users\\Miguel\\Documents\\Aplicaciones\\2Sistema hibrido con WSL\\mcp\\mcp_config_optimized.json",
+  "interval": 30,
+  "running": true,
+  "mcps": {
+    "devbrain-universal": {
+      "healthy": true,
+      "running": true,
+      "pid": 89012,
+      "consecutive_failures": 0,
+      "in_cooldown": false,
+      "last_check": "2026-04-29T08:50:15.034794"
+    }
+  }
+}

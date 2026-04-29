@@ -1,0 +1,44 @@
+﻿{
+    "ExecutablesStatus":  {
+                              "NPU Bridge":  true,
+                              "MCP Gateway":  true,
+                              "GPU Bridge":  true,
+                              "Dashboard Server":  true
+                          },
+    "CorrectionsApplied":  [
+                               "Respaldo de configuración creado",
+                               "Procesos huérfanos limpiados",
+                               "Configuración de Trae corregida (puerto 7777)",
+                               "Integridad de ejecutables verificada",
+                               "Script de inicio post-reinicio creado",
+                               "Servicio de recuperación automática instalado"
+                           ],
+    "Timestamp":  "2026-04-28 12:16:24",
+    "NextSteps":  [
+                      "Reiniciar Windows para verificar inicio automático",
+                      "Verificar estado con: .\\MCP_AutoRecovery_Service.ps1 -Status",
+                      "Revisar logs en: logs\\mcp_autorecovery.log"
+                  ],
+    "ServiceStatus":  {
+                          "mcp-gpu-bridge":  {
+                                                 "ProcessId":  25384,
+                                                 "Port":  7801,
+                                                 "Running":  true
+                                             },
+                          "mcp-gateway":  {
+                                              "ProcessId":  22740,
+                                              "Port":  7800,
+                                              "Running":  true
+                                          },
+                          "mcp-npu-bridge":  {
+                                                 "ProcessId":  25064,
+                                                 "Port":  7802,
+                                                 "Running":  true
+                                             },
+                          "dashboard-server":  {
+                                                   "ProcessId":  24012,
+                                                   "Port":  8091,
+                                                   "Running":  true
+                                               }
+                      }
+}

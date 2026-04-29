@@ -1,0 +1,152 @@
+{
+  "total_tables": 36,
+  "tables_with_data": [
+    {
+      "name": "activity_daily_agg",
+      "records": 145
+    },
+    {
+      "name": "activity_log",
+      "records": 6
+    },
+    {
+      "name": "animal_alert_configs",
+      "records": 9
+    },
+    {
+      "name": "animal_alerts",
+      "records": 112
+    },
+    {
+      "name": "animal_diseases",
+      "records": 2
+    },
+    {
+      "name": "animal_fields",
+      "records": 13
+    },
+    {
+      "name": "animal_images",
+      "records": 40
+    },
+    {
+      "name": "animals",
+      "records": 15
+    },
+    {
+      "name": "breeds",
+      "records": 24
+    },
+    {
+      "name": "chat_messages",
+      "records": 10
+    },
+    {
+      "name": "control",
+      "records": 13
+    },
+    {
+      "name": "diseases",
+      "records": 10
+    },
+    {
+      "name": "fields",
+      "records": 5
+    },
+    {
+      "name": "finca",
+      "records": 1
+    },
+    {
+      "name": "food_types",
+      "records": 3
+    },
+    {
+      "name": "genetic_improvements",
+      "records": 8
+    },
+    {
+      "name": "inventory_lots",
+      "records": 6
+    },
+    {
+      "name": "inventory_movements",
+      "records": 20
+    },
+    {
+      "name": "livestock_summary",
+      "records": 1
+    },
+    {
+      "name": "medications",
+      "records": 7
+    },
+    {
+      "name": "membership_request",
+      "records": 4
+    },
+    {
+      "name": "milk_production",
+      "records": 280
+    },
+    {
+      "name": "offspring",
+      "records": 12
+    },
+    {
+      "name": "push_subscription",
+      "records": 8
+    },
+    {
+      "name": "reproductive_events",
+      "records": 63
+    },
+    {
+      "name": "route_administrations",
+      "records": 8
+    },
+    {
+      "name": "species",
+      "records": 4
+    },
+    {
+      "name": "transactions",
+      "records": 24
+    },
+    {
+      "name": "treatment_medications",
+      "records": 10
+    },
+    {
+      "name": "treatment_vaccines",
+      "records": 10
+    },
+    {
+      "name": "treatments",
+      "records": 34
+    },
+    {
+      "name": "user",
+      "records": 4
+    },
+    {
+      "name": "user_finca",
+      "records": 4
+    },
+    {
+      "name": "user_locations",
+      "records": 12
+    },
+    {
+      "name": "vaccinations",
+      "records": 8
+    },
+    {
+      "name": "vaccines",
+      "records": 6
+    }
+  ],
+  "empty_tables": [],
+  "total_records": 941,
+  "timestamp": "2026-04-29T15:35:37.288234"
+}
